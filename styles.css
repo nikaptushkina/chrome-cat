@@ -1,24 +1,24 @@
 #chrome-cat-companion {
   --cat-fur: #d7d9dc;
-  --cat-fur-light: #eceef0;
-  --cat-line: #3f4247;
-  --cat-stripe: #747981;
-  --cat-pink: #f3a2ac;
-  --cat-shadow: rgba(0, 0, 0, 0.22);
+  --cat-fur-light: #eef0f1;
+  --cat-line: #33363b;
+  --cat-stripe: #6f747c;
+  --cat-pink: #eda6ae;
+  --cat-shadow: rgba(0, 0, 0, 0.2);
   position: fixed;
   left: 24px;
   top: 70vh;
-  width: 78px;
-  height: 74px;
+  width: 74px;
+  height: 84px;
   z-index: 2147483647;
   pointer-events: auto;
   user-select: none;
   touch-action: none;
   transform: translate3d(0, 0, 0) scaleX(var(--cat-facing, 1));
-  filter: drop-shadow(0 6px 5px var(--cat-shadow));
+  filter: drop-shadow(0 5px 4px var(--cat-shadow));
   cursor: grab;
   transition: filter 180ms ease;
-  contain: layout style paint;
+  contain: layout style;
 }
 
 #chrome-cat-companion,
@@ -28,42 +28,43 @@
 
 #chrome-cat-companion.chrome-cat--dragging {
   cursor: grabbing;
-  filter: drop-shadow(0 10px 8px var(--cat-shadow)) saturate(1.08);
+  filter: drop-shadow(0 8px 7px var(--cat-shadow)) saturate(1.06);
 }
 
 #chrome-cat-companion.chrome-cat--petting {
-  filter: drop-shadow(0 6px 5px var(--cat-shadow)) saturate(1.16);
+  filter: drop-shadow(0 5px 4px var(--cat-shadow)) saturate(1.14);
 }
 
-#chrome-cat-companion.chrome-cat--sleeping {
+#chrome-cat-companion.chrome-cat--sleeping,
+#chrome-cat-companion.chrome-cat--walking {
   cursor: grab;
 }
 
 #chrome-cat-companion.chrome-cat--walking .chrome-cat__drawing {
-  animation: chrome-cat-walk-body 980ms ease-in-out infinite;
+  animation: chrome-cat-walk-body 1.12s ease-in-out infinite;
 }
 
 #chrome-cat-companion.chrome-cat--sleeping .chrome-cat__drawing {
   animation: chrome-cat-sleep-breathe 2.8s ease-in-out infinite;
 }
 
-#chrome-cat-companion.chrome-cat--walking .chrome-cat__leg--front {
-  animation: chrome-cat-front-step 980ms ease-in-out infinite;
+#chrome-cat-companion.chrome-cat--walking .chrome-cat__paw--left {
+  animation: chrome-cat-left-paw 1.12s ease-in-out infinite;
 }
 
-#chrome-cat-companion.chrome-cat--walking .chrome-cat__leg--back {
-  animation: chrome-cat-back-step 980ms ease-in-out infinite;
+#chrome-cat-companion.chrome-cat--walking .chrome-cat__paw--right {
+  animation: chrome-cat-right-paw 1.12s ease-in-out infinite;
 }
 
 #chrome-cat-companion.chrome-cat--following .chrome-cat__tail {
-  animation-duration: 1.4s;
+  animation-duration: 1.8s;
 }
 
 .chrome-cat__drawing {
   display: block;
-  width: 78px;
-  height: 74px;
-  overflow: visible;
+  width: 74px;
+  height: 84px;
+  overflow: hidden;
 }
 
 .chrome-cat__drawing path,
@@ -71,44 +72,44 @@
   vector-effect: non-scaling-stroke;
 }
 
-.chrome-cat__body path,
-.chrome-cat__head > path:not(.chrome-cat__fur-mark),
+.chrome-cat__tail {
+  transform-origin: 40px 77px;
+  animation: chrome-cat-tail-sway 2.5s ease-in-out infinite alternate;
+}
+
+.chrome-cat__tail-shape,
+.chrome-cat__body-shape,
+.chrome-cat__face,
 .chrome-cat__ear,
-.chrome-cat__leg path,
-.chrome-cat__tail path:first-child {
+.chrome-cat__paw {
   fill: var(--cat-fur);
   stroke: var(--cat-line);
-  stroke-width: 3.1;
+  stroke-width: 3.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.chrome-cat__head > path:not(.chrome-cat__fur-mark) {
+.chrome-cat__face {
   fill: var(--cat-fur-light);
 }
 
-.chrome-cat__belly {
-  fill: rgba(255, 255, 255, 0.38);
-  stroke: none;
-}
-
-.chrome-cat__tail {
-  transform-origin: 24px 44px;
-  animation: chrome-cat-tail-sway 2.3s ease-in-out infinite alternate;
-}
-
-.chrome-cat__stripe,
-.chrome-cat__mark,
-.chrome-cat__fur-mark {
+.chrome-cat__tail-stripe,
+.chrome-cat__side-stripe,
+.chrome-cat__forehead-stripe,
+.chrome-cat__toe {
   fill: none;
   stroke: var(--cat-stripe);
-  stroke-width: 2.4;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
+.chrome-cat__paw {
+  fill: var(--cat-fur-light);
+}
+
 .chrome-cat__eye {
-  fill: #161719;
+  fill: #151719;
   transform-origin: center;
   animation: chrome-cat-blink 5.8s infinite;
 }
@@ -116,8 +117,8 @@
 .chrome-cat__sleep-eye {
   display: none;
   fill: none;
-  stroke: #161719;
-  stroke-width: 2.4;
+  stroke: #151719;
+  stroke-width: 3;
   stroke-linecap: round;
 }
 
@@ -132,22 +133,22 @@
 .chrome-cat__nose {
   fill: var(--cat-pink);
   stroke: var(--cat-line);
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linejoin: round;
 }
 
 .chrome-cat__mouth,
 .chrome-cat__whisker {
   fill: none;
-  stroke: #161719;
-  stroke-width: 2;
+  stroke: #151719;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .chrome-cat__bubble {
   position: absolute;
-  right: -6px;
+  right: -4px;
   top: -24px;
   min-width: 48px;
   padding: 5px 8px;
@@ -171,8 +172,8 @@
 
 .chrome-cat__heart {
   position: absolute;
-  right: 18px;
-  top: -13px;
+  right: 17px;
+  top: -12px;
   color: #ff4f8b;
   font: 700 18px/1 sans-serif;
   opacity: 0;
@@ -185,23 +186,23 @@
 }
 
 @keyframes chrome-cat-walk-body {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-1px) rotate(-0.7deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.7px); }
 }
 
-@keyframes chrome-cat-front-step {
-  0%, 100% { transform: translateX(-1px); }
-  50% { transform: translateX(2px); }
+@keyframes chrome-cat-left-paw {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
 }
 
-@keyframes chrome-cat-back-step {
-  0%, 100% { transform: translateX(2px); }
-  50% { transform: translateX(-1px); }
+@keyframes chrome-cat-right-paw {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(0); }
 }
 
 @keyframes chrome-cat-tail-sway {
-  from { transform: rotate(-4deg); }
-  to { transform: rotate(8deg); }
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(4deg); }
 }
 
 @keyframes chrome-cat-blink {
@@ -211,7 +212,7 @@
 
 @keyframes chrome-cat-sleep-breathe {
   0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(1px) scale(0.985, 1.015); }
+  50% { transform: translateY(1px) scale(0.99, 1.01); }
 }
 
 @keyframes chrome-cat-heart-float {

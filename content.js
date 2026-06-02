@@ -5,8 +5,8 @@
     return;
   }
 
-  const CAT_WIDTH = 78;
-  const CAT_HEIGHT = 74;
+  const CAT_WIDTH = 74;
+  const CAT_HEIGHT = 84;
   const WALK_SPEED = 0.052;
   const FOLLOW_SPEED = 0.072;
   const ARRIVAL_DISTANCE = 6;
@@ -51,45 +51,38 @@
   cat.innerHTML = `
     <div class="chrome-cat__bubble" aria-live="polite"></div>
     <div class="chrome-cat__heart" aria-hidden="true">♥</div>
-    <svg class="chrome-cat__drawing" viewBox="0 0 78 74" aria-hidden="true">
+    <svg class="chrome-cat__drawing" viewBox="0 0 96 108" aria-hidden="true">
       <g class="chrome-cat__tail">
-        <path d="M21 44 C7 44 5 31 11 21 C15 14 20 11 25 13" />
-        <path class="chrome-cat__stripe" d="M11 34 C14 34 17 35 19 38" />
-        <path class="chrome-cat__stripe" d="M14 25 C18 26 20 28 21 31" />
+        <path class="chrome-cat__tail-shape" d="M31 83 C17 82 9 71 10 55 C11 38 18 18 31 12 C39 8 48 12 47 21 C46 29 37 29 34 36 C30 45 30 58 37 64 C41 68 47 69 52 67 L52 81 C45 84 38 84 31 83 Z" />
+        <path class="chrome-cat__tail-stripe" d="M17 58 C21 59 25 61 29 65" />
+        <path class="chrome-cat__tail-stripe" d="M18 42 C23 43 28 45 32 49" />
+        <path class="chrome-cat__tail-stripe" d="M24 25 C29 26 33 29 36 33" />
       </g>
       <g class="chrome-cat__body">
-        <path d="M19 38 C18 25 28 17 43 18 C57 19 65 29 64 43 C63 57 53 65 40 65 L29 65 C22 64 18 55 19 38 Z" />
-        <path class="chrome-cat__belly" d="M34 45 C37 40 45 40 49 45 C54 52 50 61 42 61 C34 61 29 52 34 45 Z" />
-        <path class="chrome-cat__mark" d="M30 24 C31 29 31 33 29 37" />
-        <path class="chrome-cat__mark" d="M39 22 C38 28 37 32 35 36" />
-        <path class="chrome-cat__mark" d="M50 25 C48 29 46 32 43 35" />
-      </g>
-      <g class="chrome-cat__leg chrome-cat__leg--back">
-        <path d="M28 55 L28 65" />
-        <path d="M24 65 Q28 69 33 65" />
-      </g>
-      <g class="chrome-cat__leg chrome-cat__leg--front">
-        <path d="M50 55 L50 65" />
-        <path d="M46 65 Q50 69 55 65" />
+        <path class="chrome-cat__body-shape" d="M26 58 C28 43 40 35 54 36 C69 37 78 49 77 66 C76 85 66 98 50 99 L38 99 C28 98 23 82 26 58 Z" />
+        <path class="chrome-cat__side-stripe chrome-cat__side-stripe--left" d="M33 58 C37 61 40 62 43 62" />
+        <path class="chrome-cat__side-stripe chrome-cat__side-stripe--right" d="M65 58 C61 61 58 62 55 62" />
+        <path class="chrome-cat__paw chrome-cat__paw--left" d="M35 80 L35 96 Q40 101 45 96 L45 80" />
+        <path class="chrome-cat__paw chrome-cat__paw--right" d="M54 80 L54 96 Q59 101 64 96 L64 80" />
+        <path class="chrome-cat__toe" d="M40 94 L40 99 M59 94 L59 99" />
       </g>
       <g class="chrome-cat__head">
-        <path class="chrome-cat__ear chrome-cat__ear--left" d="M24 21 L28 5 L39 18" />
-        <path class="chrome-cat__ear chrome-cat__ear--right" d="M52 18 L63 6 L62 24" />
-        <path d="M19 30 C17 16 28 10 40 12 C54 13 63 20 62 34 C61 48 51 56 39 55 C27 55 20 46 19 30 Z" />
-        <path class="chrome-cat__fur-mark" d="M32 16 C33 21 32 25 30 29" />
-        <path class="chrome-cat__fur-mark" d="M40 15 C40 21 39 25 37 29" />
-        <path class="chrome-cat__fur-mark" d="M49 18 C47 22 45 25 42 29" />
-        <circle class="chrome-cat__eye chrome-cat__eye--left" cx="32" cy="33" r="2.6" />
-        <circle class="chrome-cat__eye chrome-cat__eye--right" cx="49" cy="33" r="2.6" />
-        <path class="chrome-cat__sleep-eye chrome-cat__sleep-eye--left" d="M29 33 Q32 35 35 33" />
-        <path class="chrome-cat__sleep-eye chrome-cat__sleep-eye--right" d="M46 33 Q49 35 52 33" />
-        <path class="chrome-cat__nose" d="M39 39 L43 39 L41 42 Z" />
-        <path class="chrome-cat__mouth" d="M41 42 C38 45 35 44 34 41 M41 42 C44 45 47 44 48 41" />
-        <path class="chrome-cat__whisker" d="M28 39 L13 36 M28 43 L13 44 M54 39 L69 36 M54 43 L69 44" />
+        <path class="chrome-cat__ear chrome-cat__ear--left" d="M26 33 L31 11 L45 29 Z" />
+        <path class="chrome-cat__ear chrome-cat__ear--right" d="M53 29 L68 11 L72 34 Z" />
+        <path class="chrome-cat__face" d="M22 41 C20 24 32 17 48 18 C65 19 75 29 74 45 C73 62 62 72 47 72 C33 72 23 60 22 41 Z" />
+        <path class="chrome-cat__forehead-stripe" d="M39 22 C40 28 39 33 36 38" />
+        <path class="chrome-cat__forehead-stripe" d="M48 21 C48 28 47 34 45 39" />
+        <path class="chrome-cat__forehead-stripe" d="M58 24 C55 29 53 34 50 38" />
+        <circle class="chrome-cat__eye chrome-cat__eye--left" cx="38" cy="45" r="3.2" />
+        <circle class="chrome-cat__eye chrome-cat__eye--right" cx="58" cy="45" r="3.2" />
+        <path class="chrome-cat__sleep-eye chrome-cat__sleep-eye--left" d="M34 45 Q38 48 42 45" />
+        <path class="chrome-cat__sleep-eye chrome-cat__sleep-eye--right" d="M54 45 Q58 48 62 45" />
+        <path class="chrome-cat__nose" d="M46 53 L51 53 L48.5 56 Z" />
+        <path class="chrome-cat__mouth" d="M48.5 56 C45 60 41 59 40 55 M48.5 56 C52 60 56 59 57 55" />
+        <path class="chrome-cat__whisker" d="M36 54 L20 50 M36 58 L20 59 M61 54 L77 50 M61 58 L77 59" />
       </g>
     </svg>
   `;
-
   const bubble = cat.querySelector(".chrome-cat__bubble");
   const heart = cat.querySelector(".chrome-cat__heart");
   (document.body || document.documentElement).append(cat);
