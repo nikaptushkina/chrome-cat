@@ -1,0 +1,221 @@
+#chrome-cat-companion {
+  --cat-fur: #d7d9dc;
+  --cat-fur-light: #eceef0;
+  --cat-line: #3f4247;
+  --cat-stripe: #747981;
+  --cat-pink: #f3a2ac;
+  --cat-shadow: rgba(0, 0, 0, 0.22);
+  position: fixed;
+  left: 24px;
+  top: 70vh;
+  width: 78px;
+  height: 74px;
+  z-index: 2147483647;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: none;
+  transform: translate3d(0, 0, 0) scaleX(var(--cat-facing, 1));
+  filter: drop-shadow(0 6px 5px var(--cat-shadow));
+  cursor: grab;
+  transition: filter 180ms ease;
+  contain: layout style paint;
+}
+
+#chrome-cat-companion,
+#chrome-cat-companion * {
+  box-sizing: border-box;
+}
+
+#chrome-cat-companion.chrome-cat--dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 10px 8px var(--cat-shadow)) saturate(1.08);
+}
+
+#chrome-cat-companion.chrome-cat--petting {
+  filter: drop-shadow(0 6px 5px var(--cat-shadow)) saturate(1.16);
+}
+
+#chrome-cat-companion.chrome-cat--sleeping {
+  cursor: grab;
+}
+
+#chrome-cat-companion.chrome-cat--walking .chrome-cat__drawing {
+  animation: chrome-cat-walk-body 980ms ease-in-out infinite;
+}
+
+#chrome-cat-companion.chrome-cat--sleeping .chrome-cat__drawing {
+  animation: chrome-cat-sleep-breathe 2.8s ease-in-out infinite;
+}
+
+#chrome-cat-companion.chrome-cat--walking .chrome-cat__leg--front {
+  animation: chrome-cat-front-step 980ms ease-in-out infinite;
+}
+
+#chrome-cat-companion.chrome-cat--walking .chrome-cat__leg--back {
+  animation: chrome-cat-back-step 980ms ease-in-out infinite;
+}
+
+#chrome-cat-companion.chrome-cat--following .chrome-cat__tail {
+  animation-duration: 1.4s;
+}
+
+.chrome-cat__drawing {
+  display: block;
+  width: 78px;
+  height: 74px;
+  overflow: visible;
+}
+
+.chrome-cat__drawing path,
+.chrome-cat__drawing circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.chrome-cat__body path,
+.chrome-cat__head > path:not(.chrome-cat__fur-mark),
+.chrome-cat__ear,
+.chrome-cat__leg path,
+.chrome-cat__tail path:first-child {
+  fill: var(--cat-fur);
+  stroke: var(--cat-line);
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chrome-cat__head > path:not(.chrome-cat__fur-mark) {
+  fill: var(--cat-fur-light);
+}
+
+.chrome-cat__belly {
+  fill: rgba(255, 255, 255, 0.38);
+  stroke: none;
+}
+
+.chrome-cat__tail {
+  transform-origin: 24px 44px;
+  animation: chrome-cat-tail-sway 2.3s ease-in-out infinite alternate;
+}
+
+.chrome-cat__stripe,
+.chrome-cat__mark,
+.chrome-cat__fur-mark {
+  fill: none;
+  stroke: var(--cat-stripe);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chrome-cat__eye {
+  fill: #161719;
+  transform-origin: center;
+  animation: chrome-cat-blink 5.8s infinite;
+}
+
+.chrome-cat__sleep-eye {
+  display: none;
+  fill: none;
+  stroke: #161719;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.chrome-cat--sleeping .chrome-cat__eye {
+  display: none;
+}
+
+.chrome-cat--sleeping .chrome-cat__sleep-eye {
+  display: block;
+}
+
+.chrome-cat__nose {
+  fill: var(--cat-pink);
+  stroke: var(--cat-line);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.chrome-cat__mouth,
+.chrome-cat__whisker {
+  fill: none;
+  stroke: #161719;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chrome-cat__bubble {
+  position: absolute;
+  right: -6px;
+  top: -24px;
+  min-width: 48px;
+  padding: 5px 8px;
+  color: #2f3136;
+  background: #ffffff;
+  border: 2px solid var(--cat-line);
+  border-radius: 14px 14px 14px 4px;
+  font: 700 11px/1.1 ui-rounded, "Comic Sans MS", system-ui, sans-serif;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px) scaleX(var(--cat-facing, 1));
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.chrome-cat__bubble--show {
+  opacity: 1;
+  transform: translateY(0) scaleX(var(--cat-facing, 1));
+}
+
+.chrome-cat__heart {
+  position: absolute;
+  right: 18px;
+  top: -13px;
+  color: #ff4f8b;
+  font: 700 18px/1 sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scaleX(var(--cat-facing, 1));
+}
+
+.chrome-cat__heart--float {
+  animation: chrome-cat-heart-float 850ms ease-out;
+}
+
+@keyframes chrome-cat-walk-body {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-1px) rotate(-0.7deg); }
+}
+
+@keyframes chrome-cat-front-step {
+  0%, 100% { transform: translateX(-1px); }
+  50% { transform: translateX(2px); }
+}
+
+@keyframes chrome-cat-back-step {
+  0%, 100% { transform: translateX(2px); }
+  50% { transform: translateX(-1px); }
+}
+
+@keyframes chrome-cat-tail-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes chrome-cat-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+
+@keyframes chrome-cat-sleep-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(1px) scale(0.985, 1.015); }
+}
+
+@keyframes chrome-cat-heart-float {
+  0% { opacity: 0; transform: translateY(8px) scale(0.8) scaleX(var(--cat-facing, 1)); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-28px) scale(1.15) scaleX(var(--cat-facing, 1)); }
+}
