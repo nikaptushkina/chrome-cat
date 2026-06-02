@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome Cat",
+  "description": "A tiny grey tabby cat that slowly walks across webpages, meows, purrs when petted, follows your cursor sometimes, naps, and can be dragged out of the way.",
+  "version": "1.0.0",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_title": "Chrome Cat"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
