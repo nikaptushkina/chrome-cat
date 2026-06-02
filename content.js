@@ -5,8 +5,8 @@
     return;
   }
 
-  const CAT_WIDTH = 74;
-  const CAT_HEIGHT = 84;
+  const CAT_WIDTH = 96;
+  const CAT_HEIGHT = 82;
   const WALK_SPEED = 0.052;
   const FOLLOW_SPEED = 0.072;
   const ARRIVAL_DISTANCE = 6;
@@ -51,38 +51,42 @@
   cat.innerHTML = `
     <div class="chrome-cat__bubble" aria-live="polite"></div>
     <div class="chrome-cat__heart" aria-hidden="true">♥</div>
-    <svg class="chrome-cat__drawing" viewBox="0 0 96 108" aria-hidden="true">
-      <g class="chrome-cat__tail">
-        <path class="chrome-cat__tail-shape" d="M31 83 C17 82 9 71 10 55 C11 38 18 18 31 12 C39 8 48 12 47 21 C46 29 37 29 34 36 C30 45 30 58 37 64 C41 68 47 69 52 67 L52 81 C45 84 38 84 31 83 Z" />
-        <path class="chrome-cat__tail-stripe" d="M17 58 C21 59 25 61 29 65" />
-        <path class="chrome-cat__tail-stripe" d="M18 42 C23 43 28 45 32 49" />
-        <path class="chrome-cat__tail-stripe" d="M24 25 C29 26 33 29 36 33" />
-      </g>
-      <g class="chrome-cat__body">
-        <path class="chrome-cat__body-shape" d="M26 58 C28 43 40 35 54 36 C69 37 78 49 77 66 C76 85 66 98 50 99 L38 99 C28 98 23 82 26 58 Z" />
-        <path class="chrome-cat__side-stripe chrome-cat__side-stripe--left" d="M33 58 C37 61 40 62 43 62" />
-        <path class="chrome-cat__side-stripe chrome-cat__side-stripe--right" d="M65 58 C61 61 58 62 55 62" />
-        <path class="chrome-cat__paw chrome-cat__paw--left" d="M35 80 L35 96 Q40 101 45 96 L45 80" />
-        <path class="chrome-cat__paw chrome-cat__paw--right" d="M54 80 L54 96 Q59 101 64 96 L64 80" />
-        <path class="chrome-cat__toe" d="M40 94 L40 99 M59 94 L59 99" />
-      </g>
-      <g class="chrome-cat__head">
-        <path class="chrome-cat__ear chrome-cat__ear--left" d="M26 33 L31 11 L45 29 Z" />
-        <path class="chrome-cat__ear chrome-cat__ear--right" d="M53 29 L68 11 L72 34 Z" />
-        <path class="chrome-cat__face" d="M22 41 C20 24 32 17 48 18 C65 19 75 29 74 45 C73 62 62 72 47 72 C33 72 23 60 22 41 Z" />
-        <path class="chrome-cat__forehead-stripe" d="M39 22 C40 28 39 33 36 38" />
-        <path class="chrome-cat__forehead-stripe" d="M48 21 C48 28 47 34 45 39" />
-        <path class="chrome-cat__forehead-stripe" d="M58 24 C55 29 53 34 50 38" />
-        <circle class="chrome-cat__eye chrome-cat__eye--left" cx="38" cy="45" r="3.2" />
-        <circle class="chrome-cat__eye chrome-cat__eye--right" cx="58" cy="45" r="3.2" />
-        <path class="chrome-cat__sleep-eye chrome-cat__sleep-eye--left" d="M34 45 Q38 48 42 45" />
-        <path class="chrome-cat__sleep-eye chrome-cat__sleep-eye--right" d="M54 45 Q58 48 62 45" />
-        <path class="chrome-cat__nose" d="M46 53 L51 53 L48.5 56 Z" />
-        <path class="chrome-cat__mouth" d="M48.5 56 C45 60 41 59 40 55 M48.5 56 C52 60 56 59 57 55" />
-        <path class="chrome-cat__whisker" d="M36 54 L20 50 M36 58 L20 59 M61 54 L77 50 M61 58 L77 59" />
-      </g>
-    </svg>
+    <div class="chrome-cat__sprite chrome-cat__first-pose" aria-hidden="true">
+      <div class="chrome-cat__head">
+        <svg viewBox="0 0 76.4 61.2" focusable="false">
+          <polygon class="chrome-cat__eyes" points="63.8,54.1 50.7,54.1 50.7,59.6 27.1,59.6 27.1,54.1 12.4,54.1 12.4,31.8 63.8,31.8" />
+          <path d="M15.3,45.9h5.1V35.7h-5.1V45.9z M45.8,56.1V51H30.6v5.1H45.8z M61.1,35.7H56v10.2h5.1V35.7z M10.2,61.2v-5.1H5.1V51H0V25.5h5.1V15.3h5.1V5.1h5.1V0h5.1v5.1h5.1v5.1h5.1v5.1h15.2v-5.1h5.1V5.1H56V0h5.1v5.1h5.1v10.2h5.1v10.2h5.1V51h-5.1v5.1h-5.1v5.1H10.2z" />
+        </svg>
+      </div>
+      <div class="chrome-cat__body">
+        <svg viewBox="0 0 91.7 40.8" focusable="false">
+          <path d="M91.7,40.8H0V10.2h5.1V5.1h5.1V0h66.2v5.1h10.2v5.1h5.1V40.8z" />
+        </svg>
+        <div class="chrome-cat__tail">
+          <svg viewBox="0 0 25.5 61.1" focusable="false">
+            <polygon points="10.2,56 10.2,50.9 5.1,50.9 5.1,40.7 0,40.7 0,20.4 5.1,20.4 5.1,10.2 10.2,10.2 10.2,5.1 15.3,5.1 15.3,0 25.5,0 25.5,10.2 20.4,10.2 20.4,15.3 15.3,15.3 15.3,20.4 10.2,20.4 10.2,40.7 15.3,40.7 15.3,45.8 20.4,45.8 20.4,50.9 25.5,50.9 25.5,61.1 15.3,61.1 15.3,56" />
+          </svg>
+        </div>
+      </div>
+      <div class="chrome-cat__front-legs">
+        <div class="chrome-cat__leg chrome-cat__leg--one">
+          <svg viewBox="0 0 15.3 30.5" focusable="false"><polygon points="15.3,30.5 5.1,30.5 5.1,25.4 0,25.4 0,0 15.3,0" /></svg>
+        </div>
+        <div class="chrome-cat__leg chrome-cat__leg--two">
+          <svg viewBox="0 0 15.3 30.5" focusable="false"><polygon points="15.3,30.5 5.1,30.5 5.1,25.4 0,25.4 0,0 15.3,0" /></svg>
+        </div>
+      </div>
+      <div class="chrome-cat__back-legs">
+        <div class="chrome-cat__leg chrome-cat__leg--three">
+          <svg viewBox="0 0 15.3 30.5" focusable="false"><polygon points="15.3,30.5 5.1,30.5 5.1,25.4 0,25.4 0,0 15.3,0" /></svg>
+        </div>
+        <div class="chrome-cat__leg chrome-cat__leg--four">
+          <svg viewBox="0 0 15.3 30.5" focusable="false"><polygon points="15.3,30.5 5.1,30.5 5.1,25.4 0,25.4 0,0 15.3,0" /></svg>
+        </div>
+      </div>
+    </div>
   `;
+
   const bubble = cat.querySelector(".chrome-cat__bubble");
   const heart = cat.querySelector(".chrome-cat__heart");
   (document.body || document.documentElement).append(cat);
